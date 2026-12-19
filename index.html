@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desk Notes</title>
-<meta name="claude:search" content="Desk Notes is an Amazon affiliate recommendation site for home office and desk setup gear. It shows a plan-view desk diagram with numbered picks, filterable product cards with pros and cons, a buying guide and an FAQ. Each product button links to Amazon with an affiliate tag. Also known as a product roundup, gear review page or affiliate landing page.">
+<title>Built Safe</title>
+<meta name="claude:search" content="Built Safe is an Amazon affiliate recommendation site written by an industrial designer. It lists protective and practical gear for construction work and for car safety, with filterable product cards, pros and cons, a buying guide and an FAQ. Each product button links to Amazon with an affiliate tag. Also known as a gear roundup or safety equipment review page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: drafting-table. A plan view of a desk is the hero; numbered callouts tie each product card to a spot on it. */
+/* Layout idea: headline plus a designer note up top, then filterable product cards. */
 :root{
   --bg:#eef1f4;
   --surface:#ffffff;
@@ -59,17 +59,12 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
 .hero p{max-width:46ch;color:var(--muted);margin:20px 0 28px;font-size:18px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;padding:13px 20px;border-radius:8px;border:0;font-size:16px;font-family:var(--body);cursor:pointer}
 .btn:hover{filter:brightness(1.07)}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
-.plan svg{display:block;width:100%;height:auto}
-.plan figcaption{font-size:13px;color:var(--muted);padding:8px 6px 2px;display:flex;justify-content:space-between;gap:12px}
-.plan .p-line{fill:none;stroke:var(--ink);stroke-width:1.5}
-.plan .p-fill{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
-.plan .grid{stroke:var(--line);stroke-width:1}
-.plan a .dot{fill:var(--accent);transition:transform .15s}
-.plan a:hover .dot,.plan a:focus-visible .dot{transform:scale(1.18)}
-.plan a .dot{transform-box:fill-box;transform-origin:center}
-.plan a text{font:700 13px var(--body);fill:var(--accent-ink);text-anchor:middle;pointer-events:none}
-.plan .dim{font:500 11px var(--body);fill:var(--muted)}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;border-top:4px solid var(--accent)}
+.note h2{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.note p{margin:0 0 12px;color:var(--muted);font-size:16px}
+.note dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.note dt{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.note dd{margin:2px 0 0;font:800 24px var(--display)}
 
 /* section heads */
 section{padding:44px 0;border-top:1px solid var(--line)}
@@ -115,16 +110,17 @@ footer p{max-width:72ch;margin:0 0 10px}
   .two{grid-template-columns:1fr;gap:28px}
   .bar nav{gap:14px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plan a .dot{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="bar">
-    <a class="brand" href="#top">Desk<span>Notes</span></a>
+    <a class="brand" href="#top">Built<span>Safe</span></a>
     <nav aria-label="Sections">
       <a href="#picks">Picks</a>
+      <a href="#about">About</a>
       <a href="#guide">How to choose</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -133,41 +129,19 @@ footer p{max-width:72ch;margin:0 0 10px}
 
   <div class="hero">
     <div>
-      <h1>Eight things worth putting on <em>your desk.</em></h1>
-      <p>A short, opinionated list of home office gear that fixes real problems: sore wrists, bad light, cluttered surfaces and dull video calls. Each pick says who it suits and where it falls short.</p>
+      <h1>Gear that protects you, <em>chosen by a designer.</em></h1>
+      <p>I'm an industrial designer. I look at how a product is built, how it fails and whether its design protects the person using it. These are my picks for construction work and for car safety.</p>
       <a class="btn" href="#picks">See the picks</a>
     </div>
-    <figure class="plan" style="margin:0">
-      <svg viewBox="0 0 480 340" role="img" aria-label="Plan view of a desk with eight numbered positions for the recommended gear. Select a number to jump to that product.">
-        <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="grid" fill="none"/></pattern></defs>
-        <rect width="480" height="340" fill="url(#g)"/>
-        <!-- desk -->
-        <rect x="30" y="40" width="420" height="250" rx="6" class="p-fill"/>
-        <!-- monitor + arm -->
-        <rect x="120" y="58" width="240" height="14" rx="2" class="p-fill"/>
-        <path d="M240 72V104" class="p-line"/>
-        <!-- light bar on monitor -->
-        <rect x="205" y="50" width="70" height="7" rx="3" class="p-fill"/>
-        <!-- webcam -->
-        <rect x="232" y="42" width="16" height="8" rx="2" class="p-fill"/>
-        <!-- keyboard -->
-        <rect x="150" y="170" width="180" height="56" rx="4" class="p-fill"/>
-        <path d="M162 186H318M162 200H318M162 214H318" class="p-line" stroke-dasharray="3 5"/>
-        <!-- mouse -->
-        <rect x="362" y="176" width="28" height="44" rx="14" class="p-fill"/>
-        <!-- headphones -->
-        <circle cx="76" cy="200" r="22" class="p-fill"/>
-        <circle cx="76" cy="200" r="9" class="p-line"/>
-        <!-- hub -->
-        <rect x="396" y="94" width="38" height="22" rx="3" class="p-fill"/>
-        <!-- chair edge -->
-        <path d="M150 300Q240 270 330 300" class="p-line" stroke-dasharray="4 4"/>
-        <text x="40" y="312" class="dim">DESK 140 × 70 cm (plan view)</text>
-
-        <g id="pins"></g>
-      </svg>
-      <figcaption><span>Select a number to jump to that pick.</span><span>Plan view</span></figcaption>
-    </figure>
+    <aside class="note" id="about" aria-label="About the author">
+      <h2>From the designer</h2>
+      <p>Good safety gear is good design: it fits properly, it is comfortable enough that people actually wear it, and it is clear how to use it under stress.</p>
+      <p>That is the test I apply to every pick. I have not lab-tested these products. Each pick is based on its design, its published specifications and what owners commonly report over time.</p>
+      <dl>
+        <div><dt>Construction</dt><dd id="n-con">6 picks</dd></div>
+        <div><dt>Car safety</dt><dd id="n-car">6 picks</dd></div>
+      </dl>
+    </aside>
   </div>
 </div>
 
@@ -186,17 +160,18 @@ footer p{max-width:72ch;margin:0 0 10px}
     <div class="wrap two">
       <div>
         <div class="sec-head" style="margin-bottom:18px"><h2>How to choose</h2></div>
-        <div class="guide-item"><h3>Start with the contact points</h3><p>Your hands, eyes and neck touch the desk all day. Upgrade the keyboard, mouse, light and screen height before anything decorative.</p></div>
-        <div class="guide-item"><h3>Check size and fit first</h3><p>Monitor arms need the right VESA pattern and weight limit. Light bars need a compatible monitor top. Always compare the listing's measurements against your own desk.</p></div>
-        <div class="guide-item"><h3>Buy for how you work</h3><p>Mostly on calls? Spend on audio and video. Typing all day? Spend on the keyboard and a wrist-friendly mouse.</p></div>
-        <div class="guide-item"><h3>Read recent reviews</h3><p>Prices and product versions change. Sort Amazon reviews by newest and read the critical ones before you buy.</p></div>
+        <div class="guide-item"><h3>Check the rating, not the label</h3><p>Look for the standard marked on the product itself, such as ANSI Z87.1 on eyewear or an ANSI Z89.1 hard hat. Rules differ by country and by job site, so confirm what yours requires.</p></div>
+        <div class="guide-item"><h3>Fit decides whether it works</h3><p>Gear that pinches or slips gets taken off. Try adjustable models and check the sizing chart before buying.</p></div>
+        <div class="guide-item"><h3>Replace what has taken a hit</h3><p>Hard hats, tools with cracked housings and old jump starters all have a service life. Follow the maker's replacement guidance.</p></div>
+        <div class="guide-item"><h3>Keep car safety gear within reach</h3><p>An escape tool in the boot is no use in a crash. Store it where you can reach it from the driver's seat.</p></div>
       </div>
       <div id="faq">
         <div class="sec-head" style="margin-bottom:18px"><h2>FAQ</h2></div>
         <details><summary>Do the links cost me more?</summary><p>No. The price is the same. Amazon pays me a small commission when you buy after clicking.</p></details>
         <details><summary>Are the picks paid placements?</summary><p>No brand pays to be listed. The only income is the Amazon commission on purchases made through the links.</p></details>
         <details><summary>Why no prices on the page?</summary><p>Amazon prices change constantly. The button takes you to the live listing, so you see the current price and stock.</p></details>
-        <details><summary>How were these chosen?</summary><p>They are based on specifications and on what owners commonly report in long-term reviews. This is a curated list, not a lab test.</p></details>
+        <details><summary>How were these chosen?</summary><p>I judge them as an industrial designer: materials, fit, ease of use and how they behave when something goes wrong. I also read the published specifications and long-term owner reviews. This is a curated list, not a lab test.</p></details>
+        <details><summary>Is this professional safety advice?</summary><p>No. It is general information. For work sites, follow your employer's requirements and your local regulations. For your car, follow the manufacturer's manual.</p></details>
       </div>
     </div>
   </section>
@@ -205,7 +180,7 @@ footer p{max-width:72ch;margin:0 0 10px}
 <footer>
   <div class="wrap">
     <p>As an Amazon Associate I earn from qualifying purchases.</p>
-    <p>Desk Notes is an independent site and is not affiliated with Amazon or any brand mentioned. Product names and trademarks belong to their owners. Product details and availability can change, so check the Amazon listing before you buy.</p>
+    <p>Built Safe is an independent site and is not affiliated with Amazon or any brand mentioned. Product names and trademarks belong to their owners. Product details and availability can change, so check the Amazon listing before you buy.</p>
   </div>
 </footer>
 
@@ -217,38 +192,54 @@ const AMAZON_DOMAIN = "www.amazon.com"; // e.g. www.amazon.co.uk, www.amazon.de
 /* Each product: search keywords make a working link right away.
    To link a specific product, add  asin: "B0XXXXXXXX"  and it will use /dp/ASIN instead. */
 const PRODUCTS = [
-  { id:"mouse", cat:"Input", name:"Logitech MX Master 3S", search:"Logitech MX Master 3S wireless mouse",
-    verdict:"The mouse most people end up recommending for all-day work.",
-    pros:["Quiet clicks and a fast, precise scroll wheel","Works with up to three devices","Shaped for right-handed, larger hands"],
-    cons:["Too big for small hands","Not available in a left-handed shape"], pin:[376,198] },
-  { id:"keyboard", cat:"Input", name:"Logitech MX Keys S", search:"Logitech MX Keys S wireless keyboard",
-    verdict:"A low-profile keyboard that is comfortable to type on for long stretches.",
-    pros:["Backlight adjusts as you move your hands in","Pairs with several devices","Stable, quiet key feel"],
-    cons:["Not a mechanical keyboard","Full width takes up desk space"], pin:[240,198] },
-  { id:"light", cat:"Light", name:"BenQ ScreenBar", search:"BenQ ScreenBar monitor light bar",
-    verdict:"Lights your desk without glare on the screen and without using desk space.",
-    pros:["Clips to the top of the monitor","Light is aimed at the desk, not the screen","Brightness and tone can be adjusted"],
-    cons:["Check fit if your monitor is curved or very thin","Needs a free USB port"], pin:[290,30] },
-  { id:"arm", cat:"Ergonomics", name:"Ergotron LX Monitor Arm", search:"Ergotron LX desk monitor arm",
-    verdict:"Gets the screen to eye level and gives you your desk back.",
-    pros:["Height and tilt adjust smoothly","Frees up the area under the screen","Well-known, long-lasting design"],
-    cons:["Your monitor must be VESA compatible","Check the weight limit against your screen"], pin:[240,100] },
-  { id:"headphones", cat:"Audio", name:"Sony WH-1000XM5", search:"Sony WH-1000XM5 noise cancelling headphones",
-    verdict:"Strong noise cancelling for open-plan homes and noisy neighbours.",
-    pros:["Very effective noise cancelling","Long battery life","Good call microphone for the price tier"],
-    cons:["Does not fold flat for travel","Premium price tier"], pin:[76,168] },
-  { id:"webcam", cat:"Video", name:"Logitech C920s HD Pro Webcam", search:"Logitech C920s HD Pro webcam",
-    verdict:"A simple 1080p upgrade over most built-in laptop cameras.",
-    pros:["Built-in privacy shutter","Works plug and play on most systems","Clips onto a monitor or sits on a stand"],
-    cons:["Struggles in dim rooms","An older design, so newer cameras can look sharper"], pin:[190,28] },
-  { id:"hub", cat:"Ports", name:"USB-C Docking Hub", search:"USB-C hub HDMI USB-A SD card reader 7 in 1",
-    verdict:"One cable from your laptop to screen, drives and chargers.",
-    pros:["Adds HDMI, USB-A and card slots","Keeps cables off the desk surface","Many brands to choose from at different prices"],
-    cons:["Quality varies widely by brand","Check that it supports your screen's resolution"], pin:[415,84] },
-  { id:"mat", cat:"Comfort", name:"Large Desk Mat", search:"large desk mat felt 35 x 17 inch",
-    verdict:"Protects the desk, quiets the keyboard and ties the setup together.",
-    pros:["Gives mouse and keyboard a smooth, quiet surface","Inexpensive and easy to swap","Many sizes and colours"],
-    cons:["Cheap ones can curl at the edges","Measure your desk before choosing a size"], pin:[300,248] }
+  { id:"glasses", area:"Construction", cat:"Eye protection", name:"3M SecureFit Safety Glasses", search:"3M SecureFit safety glasses Z87",
+    verdict:"Light, adjustable eye protection you will actually keep on.",
+    pros:["Temple length adjusts to your face","Lightweight for all-day wear","Impact-rated lenses are available"],
+    cons:["Check the Z87+ marking on the lens","Scratches over time, so replace when worn"] },
+  { id:"hardhat", area:"Construction", cat:"Head protection", name:"MSA V-Gard Hard Hat", search:"MSA V-Gard hard hat",
+    verdict:"A widely used hard hat with an adjustable suspension.",
+    pros:["Adjustable ratchet suspension","Common on job sites, so accessories fit","Several colours for site roles"],
+    cons:["Check the type and class against your site rules","Replace after an impact or at the maker's interval"] },
+  { id:"earmuffs", area:"Construction", cat:"Hearing protection", name:"3M Peltor Earmuffs", search:"3M Peltor X series earmuffs",
+    verdict:"Over-ear protection for saws, grinders and drills.",
+    pros:["Padded cups and headband for long wear","Noise reduction rating printed on the label","Folds for storing in a tool bag"],
+    cons:["Bulky and warm in hot weather","Cushions wear out and need replacing"] },
+  { id:"laser", area:"Construction", cat:"Measuring", name:"Bosch Laser Distance Measure", search:"Bosch GLM laser distance measure",
+    verdict:"Fast, accurate room and span measurements from one spot.",
+    pros:["Replaces a tape for long distances","Saves time and cuts measuring mistakes","Compact and pocket sized"],
+    cons:["The beam is hard to see in bright sun","Needs batteries and a flat target surface"] },
+  { id:"drill", area:"Construction", cat:"Power tools", name:"DEWALT 20V MAX Drill Driver Kit", search:"DEWALT 20V MAX cordless drill driver kit",
+    verdict:"A dependable cordless drill that opens a large battery system.",
+    pros:["One battery fits many other tools","Comfortable grip and balanced weight","Kit includes battery and charger"],
+    cons:["Buying in locks you into the battery system","Check chuck size and torque for your work"] },
+  { id:"tape", area:"Construction", cat:"Measuring", name:"Stanley FatMax 25 ft Tape Measure", search:"Stanley FatMax 25 ft tape measure",
+    verdict:"A tough tape with a long standout for one-person jobs.",
+    pros:["Wide blade stays rigid when extended","Clear, easy-to-read markings","Durable case"],
+    cons:["Heavier than slim tapes","Choose the length that suits your work"] },
+  { id:"dashcam", area:"Car safety", cat:"Evidence", name:"Front and Rear Dash Cam", search:"dash cam front and rear 1080p",
+    verdict:"Records what happens on the road, which helps in a dispute.",
+    pros:["Continuous loop recording","Front and rear coverage on many models","Useful evidence after an incident"],
+    cons:["Check local rules for windscreen mounting and recording","A memory card must be replaced from time to time"] },
+  { id:"jump", area:"Car safety", cat:"Breakdown", name:"NOCO Boost Jump Starter", search:"NOCO Boost Plus GB40 jump starter",
+    verdict:"Start a flat battery without another car.",
+    pros:["Compact and easy to store in the car","Built-in protections against wrong connection","Can also charge a phone on many models"],
+    cons:["Recharge it every few months","Check that it suits your engine size"] },
+  { id:"gauge", area:"Car safety", cat:"Tyres", name:"Digital Tyre Pressure Gauge", search:"digital tire pressure gauge",
+    verdict:"Correct pressure helps grip, braking and tyre life.",
+    pros:["Easy-to-read digital display","Small enough for the glovebox","Inexpensive"],
+    cons:["Check pressures when tyres are cold","Needs batteries"] },
+  { id:"inflator", area:"Car safety", cat:"Tyres", name:"Portable 12V Tyre Inflator", search:"portable tire inflator 12V digital",
+    verdict:"Top up a low tyre at home or at the roadside.",
+    pros:["Auto shut-off at your set pressure","Runs from the car's 12V socket","Compact enough for the boot"],
+    cons:["Slower than a garage compressor","Not a fix for a punctured tyre"] },
+  { id:"roadside", area:"Car safety", cat:"Breakdown", name:"Emergency Roadside Kit", search:"car emergency roadside kit reflective triangles first aid",
+    verdict:"Triangles, first aid and basics in one bag.",
+    pros:["Reflective triangles warn other drivers","First aid items included","Packs into one bag"],
+    cons:["Included cables and tools vary in quality","Check expiry dates on supplies"] },
+  { id:"escape", area:"Car safety", cat:"Escape", name:"Seatbelt Cutter and Window Breaker", search:"car escape tool seatbelt cutter window breaker",
+    verdict:"A cheap tool that matters in a rare, serious emergency.",
+    pros:["Cuts a jammed seatbelt","Breaks a side window","Small and easy to mount"],
+    cons:["Store it within reach of the driver's seat","Not for use on laminated windscreens"] }
 ];
 /* ========= END EDIT ========= */
 
@@ -271,12 +262,12 @@ const cardsEl = document.getElementById("cards");
 function renderCards(cat) {
   cardsEl.replaceChildren();
   PRODUCTS.forEach((p, i) => {
-    if (cat !== "All" && p.cat !== cat) return;
+    if (cat !== "All" && p.area !== cat) return;
     const lis = [...p.pros.map(t => el("li", { text: t })), ...p.cons.map(t => el("li", { class: "con", text: t }))];
     const a = el("a", { class: "btn", href: link(p), target: "_blank", rel: "sponsored nofollow noopener" });
     a.textContent = "Check price on Amazon";
     cardsEl.append(el("article", { class: "card", id: p.id }, [
-      el("div", { class: "card-top" }, [el("span", { class: "num", text: String(i + 1), "aria-label": "Pick " + (i + 1) }), el("span", { class: "cat", text: p.cat })]),
+      el("div", { class: "card-top" }, [el("span", { class: "num", text: String(i + 1), "aria-label": "Pick " + (i + 1) }), el("span", { class: "cat", text: p.area + " · " + p.cat })]),
       el("h3", { text: p.name }),
       el("p", { class: "verdict", text: p.verdict }),
       el("ul", {}, lis),
@@ -289,7 +280,7 @@ function renderCards(cat) {
 
 /* filter chips */
 const chipsEl = document.getElementById("chips");
-const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
+const cats = ["All", "Construction", "Car safety"];
 cats.forEach((c, i) => {
   const b = el("button", { class: "chip", type: "button", "aria-pressed": String(i === 0), text: c });
   b.addEventListener("click", () => {
@@ -300,19 +291,8 @@ cats.forEach((c, i) => {
 });
 renderCards("All");
 
-/* numbered pins on the desk plan (always show all eight, link to the card) */
-const NS = "http://www.w3.org/2000/svg";
-const pins = document.getElementById("pins");
-PRODUCTS.forEach((p, i) => {
-  const a = document.createElementNS(NS, "a");
-  a.setAttribute("href", "#" + p.id);
-  a.setAttribute("aria-label", `Pick ${i + 1}: ${p.name}`);
-  const c = document.createElementNS(NS, "circle");
-  c.setAttribute("cx", p.pin[0]); c.setAttribute("cy", p.pin[1]); c.setAttribute("r", 12); c.setAttribute("class", "dot");
-  const t = document.createElementNS(NS, "text");
-  t.setAttribute("x", p.pin[0]); t.setAttribute("y", p.pin[1] + 4.5); t.textContent = i + 1;
-  a.append(c, t); pins.append(a);
-});
+document.getElementById("n-con").textContent = PRODUCTS.filter(p => p.area === "Construction").length + " picks";
+document.getElementById("n-car").textContent = PRODUCTS.filter(p => p.area === "Car safety").length + " picks";
 /* jumping to a card while a filter hides it: reset the filter first */
 addEventListener("hashchange", () => {
   const id = location.hash.slice(1);
