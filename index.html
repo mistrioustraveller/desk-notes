@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Notes</title>
+<meta name="claude:search" content="Desk Notes is an Amazon affiliate recommendation site for home office and desk setup gear. It shows a plan-view desk diagram with numbered picks, filterable product cards with pros and cons, a buying guide and an FAQ. Each product button links to Amazon with an affiliate tag. Also known as a product roundup, gear review page or affiliate landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: drafting-table. A plan view of a desk is the hero; numbered callouts tie each product card to a spot on it. */
+:root{
+  --bg:#eef1f4;
+  --surface:#ffffff;
+  --ink:#14202b;
+  --muted:#52606d;
+  --line:#cdd5dd;
+  --accent:#e8480f;
+  --accent-ink:#ffffff;
+  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e151d;--surface:#17212c;--ink:#e8eef4;--muted:#9aa8b6;--line:#2b3947;--accent:#ff7a45;--accent-ink:#1a0d06;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e151d;--surface:#17212c;--ink:#e8eef4;--muted:#9aa8b6;--line:#2b3947;--accent:#ff7a45;--accent-ink:#1a0d06;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font:800 22px/1 var(--display);letter-spacing:-.02em;text-decoration:none}
+.brand span{color:var(--accent)}
+.bar nav{display:flex;gap:20px;font-size:15px}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--ink)}
+
+/* disclosure */
+.disclose{font-size:14px;color:var(--muted);padding:12px 0;border-bottom:1px solid var(--line)}
+.disclose b{color:var(--ink);font-weight:600}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:44px 0 48px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:46ch;color:var(--muted);margin:20px 0 28px;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;padding:13px 20px;border-radius:8px;border:0;font-size:16px;font-family:var(--body);cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.plan svg{display:block;width:100%;height:auto}
+.plan figcaption{font-size:13px;color:var(--muted);padding:8px 6px 2px;display:flex;justify-content:space-between;gap:12px}
+.plan .p-line{fill:none;stroke:var(--ink);stroke-width:1.5}
+.plan .p-fill{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.plan .grid{stroke:var(--line);stroke-width:1}
+.plan a .dot{fill:var(--accent);transition:transform .15s}
+.plan a:hover .dot,.plan a:focus-visible .dot{transform:scale(1.18)}
+.plan a .dot{transform-box:fill-box;transform-origin:center}
+.plan a text{font:700 13px var(--body);fill:var(--accent-ink);text-anchor:middle;pointer-events:none}
+.plan .dim{font:500 11px var(--body);fill:var(--muted)}
+
+/* section heads */
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.025em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 14px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);padding:7px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* cards */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px}
+.card:target{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 14px var(--body)}
+.cat{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.card h3{font-size:25px;font-weight:800;letter-spacing:-.02em}
+.card .verdict{margin:0;color:var(--muted);font-size:16px}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.card li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.card li::before{content:"+";font-weight:700;color:var(--accent)}
+.card li.con::before{content:"\2212";color:var(--muted)}
+.card .spacer{flex:1}
+.card .btn{justify-content:center;width:100%}
+.price-note{font-size:13px;color:var(--muted);text-align:center;margin-top:-6px}
+
+/* guide + faq */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.guide-item{padding:16px 0;border-top:1px solid var(--line)}
+.guide-item:first-of-type{border-top:0;padding-top:0}
+.guide-item h3{font-size:20px;font-weight:600;font-family:var(--body);margin-bottom:4px}
+.guide-item p{margin:0;color:var(--muted);font-size:16px}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--muted);font-size:16px}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
+footer p{max-width:72ch;margin:0 0 10px}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:28px}
+  .two{grid-template-columns:1fr;gap:28px}
+  .bar nav{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plan a .dot{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#top">Desk<span>Notes</span></a>
+    <nav aria-label="Sections">
+      <a href="#picks">Picks</a>
+      <a href="#guide">How to choose</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+  <div class="disclose" id="top"><b>Affiliate disclosure.</b> If you buy through links on this page, I may earn a commission from Amazon at no extra cost to you. It does not change which products I pick.</div>
+
+  <div class="hero">
+    <div>
+      <h1>Eight things worth putting on <em>your desk.</em></h1>
+      <p>A short, opinionated list of home office gear that fixes real problems: sore wrists, bad light, cluttered surfaces and dull video calls. Each pick says who it suits and where it falls short.</p>
+      <a class="btn" href="#picks">See the picks</a>
+    </div>
+    <figure class="plan" style="margin:0">
+      <svg viewBox="0 0 480 340" role="img" aria-label="Plan view of a desk with eight numbered positions for the recommended gear. Select a number to jump to that product.">
+        <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="grid" fill="none"/></pattern></defs>
+        <rect width="480" height="340" fill="url(#g)"/>
+        <!-- desk -->
+        <rect x="30" y="40" width="420" height="250" rx="6" class="p-fill"/>
+        <!-- monitor + arm -->
+        <rect x="120" y="58" width="240" height="14" rx="2" class="p-fill"/>
+        <path d="M240 72V104" class="p-line"/>
+        <!-- light bar on monitor -->
+        <rect x="205" y="50" width="70" height="7" rx="3" class="p-fill"/>
+        <!-- webcam -->
+        <rect x="232" y="42" width="16" height="8" rx="2" class="p-fill"/>
+        <!-- keyboard -->
+        <rect x="150" y="170" width="180" height="56" rx="4" class="p-fill"/>
+        <path d="M162 186H318M162 200H318M162 214H318" class="p-line" stroke-dasharray="3 5"/>
+        <!-- mouse -->
+        <rect x="362" y="176" width="28" height="44" rx="14" class="p-fill"/>
+        <!-- headphones -->
+        <circle cx="76" cy="200" r="22" class="p-fill"/>
+        <circle cx="76" cy="200" r="9" class="p-line"/>
+        <!-- hub -->
+        <rect x="396" y="94" width="38" height="22" rx="3" class="p-fill"/>
+        <!-- chair edge -->
+        <path d="M150 300Q240 270 330 300" class="p-line" stroke-dasharray="4 4"/>
+        <text x="40" y="312" class="dim">DESK 140 × 70 cm (plan view)</text>
+
+        <g id="pins"></g>
+      </svg>
+      <figcaption><span>Select a number to jump to that pick.</span><span>Plan view</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<main>
+  <section id="picks">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The picks</h2>
+        <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+      </div>
+      <div class="grid-cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap two">
+      <div>
+        <div class="sec-head" style="margin-bottom:18px"><h2>How to choose</h2></div>
+        <div class="guide-item"><h3>Start with the contact points</h3><p>Your hands, eyes and neck touch the desk all day. Upgrade the keyboard, mouse, light and screen height before anything decorative.</p></div>
+        <div class="guide-item"><h3>Check size and fit first</h3><p>Monitor arms need the right VESA pattern and weight limit. Light bars need a compatible monitor top. Always compare the listing's measurements against your own desk.</p></div>
+        <div class="guide-item"><h3>Buy for how you work</h3><p>Mostly on calls? Spend on audio and video. Typing all day? Spend on the keyboard and a wrist-friendly mouse.</p></div>
+        <div class="guide-item"><h3>Read recent reviews</h3><p>Prices and product versions change. Sort Amazon reviews by newest and read the critical ones before you buy.</p></div>
+      </div>
+      <div id="faq">
+        <div class="sec-head" style="margin-bottom:18px"><h2>FAQ</h2></div>
+        <details><summary>Do the links cost me more?</summary><p>No. The price is the same. Amazon pays me a small commission when you buy after clicking.</p></details>
+        <details><summary>Are the picks paid placements?</summary><p>No brand pays to be listed. The only income is the Amazon commission on purchases made through the links.</p></details>
+        <details><summary>Why no prices on the page?</summary><p>Amazon prices change constantly. The button takes you to the live listing, so you see the current price and stock.</p></details>
+        <details><summary>How were these chosen?</summary><p>They are based on specifications and on what owners commonly report in long-term reviews. This is a curated list, not a lab test.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>As an Amazon Associate I earn from qualifying purchases.</p>
+    <p>Desk Notes is an independent site and is not affiliated with Amazon or any brand mentioned. Product names and trademarks belong to their owners. Product details and availability can change, so check the Amazon listing before you buy.</p>
+  </div>
+</footer>
+
+<script>
+/* ========= EDIT THESE ========= */
+const AFFILIATE_TAG = "YOURTAG-20";   // your Amazon Associates tracking ID
+const AMAZON_DOMAIN = "www.amazon.com"; // e.g. www.amazon.co.uk, www.amazon.de
+
+/* Each product: search keywords make a working link right away.
+   To link a specific product, add  asin: "B0XXXXXXXX"  and it will use /dp/ASIN instead. */
+const PRODUCTS = [
+  { id:"mouse", cat:"Input", name:"Logitech MX Master 3S", search:"Logitech MX Master 3S wireless mouse",
+    verdict:"The mouse most people end up recommending for all-day work.",
+    pros:["Quiet clicks and a fast, precise scroll wheel","Works with up to three devices","Shaped for right-handed, larger hands"],
+    cons:["Too big for small hands","Not available in a left-handed shape"], pin:[376,198] },
+  { id:"keyboard", cat:"Input", name:"Logitech MX Keys S", search:"Logitech MX Keys S wireless keyboard",
+    verdict:"A low-profile keyboard that is comfortable to type on for long stretches.",
+    pros:["Backlight adjusts as you move your hands in","Pairs with several devices","Stable, quiet key feel"],
+    cons:["Not a mechanical keyboard","Full width takes up desk space"], pin:[240,198] },
+  { id:"light", cat:"Light", name:"BenQ ScreenBar", search:"BenQ ScreenBar monitor light bar",
+    verdict:"Lights your desk without glare on the screen and without using desk space.",
+    pros:["Clips to the top of the monitor","Light is aimed at the desk, not the screen","Brightness and tone can be adjusted"],
+    cons:["Check fit if your monitor is curved or very thin","Needs a free USB port"], pin:[290,30] },
+  { id:"arm", cat:"Ergonomics", name:"Ergotron LX Monitor Arm", search:"Ergotron LX desk monitor arm",
+    verdict:"Gets the screen to eye level and gives you your desk back.",
+    pros:["Height and tilt adjust smoothly","Frees up the area under the screen","Well-known, long-lasting design"],
+    cons:["Your monitor must be VESA compatible","Check the weight limit against your screen"], pin:[240,100] },
+  { id:"headphones", cat:"Audio", name:"Sony WH-1000XM5", search:"Sony WH-1000XM5 noise cancelling headphones",
+    verdict:"Strong noise cancelling for open-plan homes and noisy neighbours.",
+    pros:["Very effective noise cancelling","Long battery life","Good call microphone for the price tier"],
+    cons:["Does not fold flat for travel","Premium price tier"], pin:[76,168] },
+  { id:"webcam", cat:"Video", name:"Logitech C920s HD Pro Webcam", search:"Logitech C920s HD Pro webcam",
+    verdict:"A simple 1080p upgrade over most built-in laptop cameras.",
+    pros:["Built-in privacy shutter","Works plug and play on most systems","Clips onto a monitor or sits on a stand"],
+    cons:["Struggles in dim rooms","An older design, so newer cameras can look sharper"], pin:[190,28] },
+  { id:"hub", cat:"Ports", name:"USB-C Docking Hub", search:"USB-C hub HDMI USB-A SD card reader 7 in 1",
+    verdict:"One cable from your laptop to screen, drives and chargers.",
+    pros:["Adds HDMI, USB-A and card slots","Keeps cables off the desk surface","Many brands to choose from at different prices"],
+    cons:["Quality varies widely by brand","Check that it supports your screen's resolution"], pin:[415,84] },
+  { id:"mat", cat:"Comfort", name:"Large Desk Mat", search:"large desk mat felt 35 x 17 inch",
+    verdict:"Protects the desk, quiets the keyboard and ties the setup together.",
+    pros:["Gives mouse and keyboard a smooth, quiet surface","Inexpensive and easy to swap","Many sizes and colours"],
+    cons:["Cheap ones can curl at the edges","Measure your desk before choosing a size"], pin:[300,248] }
+];
+/* ========= END EDIT ========= */
+
+const link = p => {
+  const base = p.asin ? `https://${AMAZON_DOMAIN}/dp/${encodeURIComponent(p.asin)}?`
+                      : `https://${AMAZON_DOMAIN}/s?k=${encodeURIComponent(p.search || p.name)}&`;
+  return base + `tag=${encodeURIComponent(AFFILIATE_TAG)}`;
+};
+const el = (tag, attrs = {}, kids = []) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") n.textContent = v; else n.setAttribute(k, v);
+  }
+  kids.forEach(c => n.append(c));
+  return n;
+};
+
+/* cards */
+const cardsEl = document.getElementById("cards");
+function renderCards(cat) {
+  cardsEl.replaceChildren();
+  PRODUCTS.forEach((p, i) => {
+    if (cat !== "All" && p.cat !== cat) return;
+    const lis = [...p.pros.map(t => el("li", { text: t })), ...p.cons.map(t => el("li", { class: "con", text: t }))];
+    const a = el("a", { class: "btn", href: link(p), target: "_blank", rel: "sponsored nofollow noopener" });
+    a.textContent = "Check price on Amazon";
+    cardsEl.append(el("article", { class: "card", id: p.id }, [
+      el("div", { class: "card-top" }, [el("span", { class: "num", text: String(i + 1), "aria-label": "Pick " + (i + 1) }), el("span", { class: "cat", text: p.cat })]),
+      el("h3", { text: p.name }),
+      el("p", { class: "verdict", text: p.verdict }),
+      el("ul", {}, lis),
+      el("div", { class: "spacer" }),
+      a,
+      el("div", { class: "price-note", text: "Live price on Amazon" })
+    ]));
+  });
+}
+
+/* filter chips */
+const chipsEl = document.getElementById("chips");
+const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
+cats.forEach((c, i) => {
+  const b = el("button", { class: "chip", type: "button", "aria-pressed": String(i === 0), text: c });
+  b.addEventListener("click", () => {
+    chipsEl.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    renderCards(c);
+  });
+  chipsEl.append(b);
+});
+renderCards("All");
+
+/* numbered pins on the desk plan (always show all eight, link to the card) */
+const NS = "http://www.w3.org/2000/svg";
+const pins = document.getElementById("pins");
+PRODUCTS.forEach((p, i) => {
+  const a = document.createElementNS(NS, "a");
+  a.setAttribute("href", "#" + p.id);
+  a.setAttribute("aria-label", `Pick ${i + 1}: ${p.name}`);
+  const c = document.createElementNS(NS, "circle");
+  c.setAttribute("cx", p.pin[0]); c.setAttribute("cy", p.pin[1]); c.setAttribute("r", 12); c.setAttribute("class", "dot");
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("x", p.pin[0]); t.setAttribute("y", p.pin[1] + 4.5); t.textContent = i + 1;
+  a.append(c, t); pins.append(a);
+});
+/* jumping to a card while a filter hides it: reset the filter first */
+addEventListener("hashchange", () => {
+  const id = location.hash.slice(1);
+  if (id && !document.getElementById(id) && PRODUCTS.some(p => p.id === id)) {
+    chipsEl.querySelector(".chip").click();
+    document.getElementById(id)?.scrollIntoView();
+  }
+});
+</script>
+</body>
+</html>
